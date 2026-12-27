@@ -1,0 +1,9 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+prototype/public/pdfjs/
+prototype/tests/generated/
+# Personal documents used for local testing. Never commit these.
+prototype/samples/
+*.log

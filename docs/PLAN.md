@@ -1,6 +1,6 @@
 # Siyana SmartPDF: analysis and plan
 
-Status: draft for review, 26 December 2026. No code exists yet.
+Status: Phase 0 in progress, 26 December 2026. See the [Phase 0 results](PHASE-0.md).
 
 ## 1. Verdict
 
@@ -68,8 +68,9 @@ Primary users: students, job applicants, and people submitting visa, scholarship
 ### Compression needs honest limits
 
 1. Recompress and downscale images inside the PDF, keeping text selectable.
-2. If the target is still not met, offer to turn pages into images. State clearly that text will no longer be selectable or searchable.
-3. If it still cannot be met legibly, say so and suggest splitting. Never return an unreadable file as a success.
+2. For scans that still miss the target, offer black and white, which keeps text sharper in a smaller file. Warn that colour and shading are lost.
+3. For files without images to shrink, offer to turn pages into images. State clearly that text will no longer be selectable or searchable.
+4. If it still cannot be met legibly, say so and suggest splitting. Never return an unreadable file as a success.
 
 ## 5. Technical design
 
@@ -98,7 +99,7 @@ Proposed design:
 - The workspace has a strict security policy allowing connections only to its own static files. It contains no ads, analytics or third-party scripts.
 - An automated test fails if processing a file sends any document data over the network.
 
-Suggested public wording: *"Your PDF is processed on your device and is never uploaded. This site is funded by ads, which cannot access your document."* Do not claim "no tracking" on pages with ads.
+**Phase 0 correction:** a malicious outer-page script can replace the workspace with a fake one, so do not claim that ads "cannot access your document" on a page that carries ads. The recommendation is now to keep ads off the page where files are chosen. Do not claim "no tracking" on pages with ads.
 
 Test this frame on iPhone and Android early: file selection, downloads and memory use could force a different layout.
 
@@ -166,12 +167,12 @@ Measure with Search Console and cookie-free page counts. Never record file names
 - Address: `pdf.siyanacode.tech`. It has no DNS record yet.
 - Design: existing palette, Fraunces and Inter. The light theme's muted text (`#8A8378` on `#F5F3F0`) has a contrast of roughly 3.4:1, below the 4.5:1 accessibility minimum for body text, so darken it here.
 
-Before coding, Node.js needs to be installed on this computer; it was not found. Git also needs a `safe.directory` exception for this folder, because drive F: does not record file ownership.
+Git needs a `safe.directory` exception for this folder, because drive F: does not record file ownership.
 
 ## 10. Decisions for you
 
 1. **Position:** "Get your PDF accepted" (recommended), or a general toolkit?
-2. **Ads:** accept ads beside an isolated workspace (recommended), or stay ad-free and use donations?
+2. **Ads:** accept ads on guide pages only (recommended after Phase 0), accept them beside the workspace, or stay ad-free and use donations?
 3. **Repository visibility:** public (recommended; it matches the studio's promise), or private until launch? Public would include this plan.
 
 ## Sources

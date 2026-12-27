@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartPDF isolation prototype</title>
+  <style>
+    body { font: 16px/1.6 system-ui, sans-serif; background: #F5F3F0; color: #2A2724; max-width: 44rem; margin: 0 auto; padding: 1rem; }
+    iframe { width: 100%; border: 0; min-height: 26rem; }
+    aside { border: 1px dashed #5C4A3D; padding: 1rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>SmartPDF prototype</h1>
+  <iframe id="workspace" title="PDF workspace" sandbox="allow-scripts allow-same-origin allow-downloads"></iframe>
+  <aside>Ad placeholder. Scripts here run on the outer page.</aside>
+  <script>
+    const frame = document.getElementById('workspace');
+    const origin = `http://${location.hostname}:4174`;
+    frame.src = origin + '/';
+    // The only thing the workspace tells this page is how tall it is.
+    addEventListener('message', (event) => {
+      if (event.origin !== origin || event.source !== frame.contentWindow) return;
+      const height = event.data?.height;
+      if (Number.isFinite(height)) frame.style.height = `${Math.min(Math.max(height, 300), 3000)}px`;
+    });
+  </script>
+</body>
+</html>
