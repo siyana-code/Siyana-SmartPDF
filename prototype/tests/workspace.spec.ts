@@ -126,6 +126,25 @@ test('KNOWN LIMIT: an outer-page script can replace the workspace with a fake', 
   expect(stolen).toBe((await readFile(generated('letter.pdf'))).length);
 });
 
+test('asks for a size limit instead of assuming one', async ({ page }) => {
+  const frame = page.frameLocator('#workspace');
+  await frame.locator('#file').setInputFiles(generated('letter.pdf'));
+  await frame.locator('#run').click();
+  await expect(frame.locator('#status')).toContainText('Enter the maximum size');
+  await expect(frame.locator('#download')).toBeHidden();
+});
+
+test('a wide file picker does not push content past the padding', async ({ page }) => {
+  // Android draws a wider file picker than desktop browsers. Seen on a realme C30s.
+  const overhang = await page.frameLocator('#workspace').locator('main').evaluate((main) => {
+    main.style.width = '328px';
+    (main.querySelector('#file') as HTMLElement).style.fontSize = '30px';
+    const limit = main.getBoundingClientRect().right - parseFloat(getComputedStyle(main).paddingRight);
+    return Math.max(...[...main.children].map((child) => child.getBoundingClientRect().right)) - limit;
+  });
+  expect(overhang).toBeLessThanOrEqual(0);
+});
+
 test('fits a phone screen without sideways scrolling', async ({ page }) => {
   const inner = page.frames().find((f) => f.url().startsWith(WORKSPACE))!;
   for (const frame of [page.mainFrame(), inner]) {

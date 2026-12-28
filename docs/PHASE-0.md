@@ -5,7 +5,7 @@ Status: **technical prototypes work; the gate is not fully passed.** 26 December
 | Gate | Result |
 | --- | --- |
 | At least 8 of 10 scans reach their target and stay legible | **9 of 10** on synthetic scans; not yet tried on real ones |
-| Works on a mid-range Android phone and an iPhone | **Not tested.** Only phone-sized desktop browsers so far |
+| Works on a mid-range Android phone and an iPhone | **Android works** on a budget phone, though opening the saved file is not yet confirmed. iPhone not tested |
 | Search demand checked | Not started |
 | 20 real portal requirements collected | Not started |
 
@@ -41,8 +41,8 @@ compression; it was 99.7 to 100% before. A result counts as legible if it loses 
 - **Results depend on the browser.** The same letter needs 172 KB in Edge and 207 KB in WebKit. A
   bundled JPEG encoder would give the same result everywhere and is worth testing in Phase 1.
 
-All 41 automated tests pass. Each file took about 3 to 35 seconds on a 4-core Windows PC running several
-tests at once. Phone speed is unknown.
+All 47 automated tests pass. Each file took about 3 to 35 seconds on a 4-core Windows PC running several
+tests at once. Exact phone timings were not recorded.
 
 ### Limits of this evidence
 
@@ -51,6 +51,32 @@ tests at once. Phone speed is unknown.
 - CMYK, indexed, JPEG 2000, fax-encoded and already black-and-white images are left unchanged.
 - Images are assumed to fill their page, so small images are compressed less than they could be.
 - The planned qpdf trial was not done; the existing library was enough for these samples.
+
+## Real phone: realme C30s, Android 12, Chrome
+
+Tested on 28 December 2026 over HTTPS, with the outer page and workspace on separate addresses. All
+three files were run with a 500 KB limit, and the bundle again with 1,000 KB.
+
+| File | Phone | This PC, same limit |
+| --- | ---: | ---: |
+| Letter | 378 KB | 378 KB |
+| Phone photo | 361 KB | 362 KB |
+| 10-page bundle, smallest in colour | 1,690 KB | 1,690 KB |
+| 10-page bundle, smallest in black and white | 604 KB | 604 KB |
+| 10-page bundle, 1,000 KB limit | **901 KB** | 900 KB |
+
+- **Long files work.** The phone processed the 10-page file twice in both modes without crashing, and
+  met the 1,000 KB limit. It correctly refused 500 KB, because the smallest readable result was 604 KB.
+- **Not yet confirmed:** that the downloaded file opens on the phone with all 10 pages readable,
+  and exact timings.
+
+The test found two problems, both now fixed with tests:
+
+- The limit started at 500, so it was easy to use the wrong limit without noticing. It now starts empty.
+- Android's wider file picker pushed the contents past the right-hand padding.
+
+One is still open: when a file cannot meet the limit, the user gets a dead end. Phase 1 should offer
+the closest result or split the file for them.
 
 ## Isolated workspace
 
@@ -82,7 +108,7 @@ tested. The main protection remains that the workspace loads only our own code.
 
 ## Before Phase 1
 
-1. Test on a real Android phone and iPhone; steps are in [the prototype README](../prototype/README.md).
+1. Open a downloaded file on Android, then test on an iPhone; steps are in [the prototype README](../prototype/README.md).
 2. Run 5 to 10 real, non-sensitive scans through it and look at the results.
 3. Check search demand and collect 20 portal requirements.
 4. Choose where ads may appear.

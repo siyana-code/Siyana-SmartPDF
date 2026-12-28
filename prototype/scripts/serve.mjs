@@ -3,6 +3,7 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
+import { workspaceHeaders } from './policy.mjs';
 
 const HOST_PORT = 4173;
 const WORKSPACE_PORT = 4174;
@@ -11,23 +12,6 @@ const types = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript',
   '.css': 'text/css', '.wasm': 'application/wasm', '.json': 'application/json',
 };
-
-const workspaceHeaders = (hostname) => ({
-  'Content-Security-Policy': [
-    "default-src 'none'",
-    "script-src 'self' 'wasm-unsafe-eval'",
-    "worker-src 'self'",
-    "connect-src 'self'",
-    "img-src 'self' blob: data:",
-    "style-src 'self'",
-    "font-src 'self' data: blob:",
-    "form-action 'none'",
-    "base-uri 'none'",
-    `frame-ancestors http://${hostname}:${HOST_PORT}`,
-  ].join('; '),
-  'Referrer-Policy': 'no-referrer',
-  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-});
 
 function serve(root, port, headersFor) {
   const base = resolve(root);
@@ -53,4 +37,4 @@ function serve(root, port, headersFor) {
 }
 
 serve('host', HOST_PORT, () => ({}));
-serve('dist', WORKSPACE_PORT, workspaceHeaders);
+serve('dist', WORKSPACE_PORT, (hostname) => workspaceHeaders(`http://${hostname}:${HOST_PORT}`));

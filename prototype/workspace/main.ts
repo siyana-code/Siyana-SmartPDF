@@ -90,7 +90,7 @@ function report({ status: outcome, bytes, signed, hasImages, step }: Result, bla
 run.addEventListener('click', () => {
   const chosen = file.files?.[0];
   if (!chosen) return reset('Choose a PDF first.');
-  if (!target.checkValidity() || !target.value) return reset('Enter a maximum size of at least 20 KB.');
+  if (!target.checkValidity() || !target.value) return reset('Enter the maximum size the portal allows, at least 20 KB.');
   void busy('Compressing…', async () => {
     const bytes = await read(chosen);
     source = { name: chosen.name, bytes, limit: target.valueAsNumber * 1000 };

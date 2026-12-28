@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Empty means local: the workspace is on port 4174 of the same machine. -->
+  <meta name="workspace-origin" content="">
   <title>SmartPDF isolation prototype</title>
   <style>
     body { font: 16px/1.6 system-ui, sans-serif; background: #F5F3F0; color: #2A2724; max-width: 44rem; margin: 0 auto; padding: 1rem; }
@@ -16,7 +18,8 @@
   <aside>Ad placeholder. Scripts here run on the outer page.</aside>
   <script>
     const frame = document.getElementById('workspace');
-    const origin = `http://${location.hostname}:4174`;
+    const origin = document.querySelector('meta[name="workspace-origin"]').content
+      || `http://${location.hostname}:4174`;
     frame.src = origin + '/';
     // The only thing the workspace tells this page is how tall it is.
     addEventListener('message', (event) => {

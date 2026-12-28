@@ -1,5 +1,6 @@
 body { margin: 0; font: 16px/1.6 system-ui, sans-serif; background: #F5F3F0; color: #2A2724; }
-main { display: grid; gap: .75rem; padding: 1rem; background: #EBE7E2; border: 1px solid #D8D2CA; border-radius: 8px; }
+/* minmax(0, …) stops a wide file picker, as on Android, from stretching the column past the padding. */
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; padding: 1rem; background: #EBE7E2; border: 1px solid #D8D2CA; border-radius: 8px; }
 label { font-weight: 600; }
 input, button, a { font: inherit; min-height: 44px; box-sizing: border-box; max-width: 100%; }
 button, a { background: #5C4A3D; color: #fff; border: 0; border-radius: 6px; padding: .5rem 1rem; text-align: center; }
