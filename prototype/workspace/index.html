@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF workspace</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="app">
+    <label for="file">PDF file</label>
+    <input id="file" type="file" accept="application/pdf,.pdf">
+    <label for="target">Maximum size in KB (1 KB = 1,000 bytes)</label>
+    <input id="target" type="number" inputmode="numeric" min="20" step="1">
+    <button id="run" type="button">Compress</button>
+    <p id="status" role="status">Choose a PDF. It is processed on this device.</p>
+    <button id="bw" type="button" hidden>Try black and white</button>
+    <button id="flatten" type="button" hidden>Turn pages into images and try again</button>
+    <a id="download" hidden>Download compressed PDF</a>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
